@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Learning - Gamified Master Platform</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Canvas Confetti for Celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- GAMIFIED NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>English<span class="logo-accent">Learning</span></span>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="learn-tab"><i class="fa-solid fa-map"></i> Learn</button>
+        <button class="nav-btn" data-tab="dashboard-tab"><i class="fa-solid fa-book-open"></i> Rules & Grammar</button>
+        <button class="nav-btn" data-tab="dictionary-tab"><i class="fa-solid fa-earth-americas"></i> Dictionary.com</button>
+        <button class="nav-btn" data-tab="profile-tab"><i class="fa-solid fa-user-ninja"></i> Profile</button>
+      </nav>
+
+      <div class="user-stats">
+        <div class="stat-badge streak"><i class="fa-solid fa-fire"></i> <span id="user-streak">0</span> Days</div>
+        <div class="stat-badge xp"><i class="fa-solid fa-bolt"></i> <span id="user-xp">0</span> XP</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-container">
+
+    <!-- 1. LEARN TAB -->
+    <section id="learn-tab" class="tab-content active">
+      <div class="learning-path-container">
+        
+        <aside class="days-sidebar">
+          <h3 class="sidebar-title"><i class="fa-solid fa-route"></i> Roadmap</h3>
+          <div id="days-list" class="days-list"></div>
+        </aside>
+
+        <div class="lesson-workspace">
+          <div class="workspace-header">
+            <h2 id="lesson-title">Day 1: Present Simple Tense</h2>
+            <div class="step-progress-wrapper">
+              <div class="progress-bar-bg">
+                <div id="lesson-progress-bar" class="progress-bar-fill"></div>
+              </div>
+              <span id="progress-text">Step 1 of 5</span>
+            </div>
+          </div>
+
+          <!-- STEP TABS (5 STEPS FLOW) -->
+          <div class="step-navigation">
+            <button class="step-tab-btn active" data-step="1"><span class="step-num">1</span> Lecture</button>
+            <button class="step-tab-btn" data-step="2"><span class="step-num">2</span> Arrange Words</button>
+            <button class="step-tab-btn" data-step="3"><span class="step-num">3</span> Voice Test</button>
+            <button class="step-tab-btn" data-step="4"><span class="step-num">4</span> Spelling Test</button>
+            <button class="step-tab-btn" data-step="5"><span class="step-num">5</span> Interactive Quiz</button>
+          </div>
+
+          <!-- STEP 1: ACCORDION LECTURE -->
+          <div id="step-1" class="step-content active">
+            <div class="lecture-card card-3d">
+              <div class="card-header">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Click Any Module Below To Expand Rules</span>
+              </div>
+              <div id="interactive-lecture-accordion" class="accordion-container"></div>
+              <div class="card-actions">
+                <button id="btn-listen-lecture" class="btn-3d btn-secondary">
+                  <i class="fa-solid fa-volume-high"></i> Listen Pronunciation
+                </button>
+                <button id="btn-next-to-step2" class="btn-3d btn-primary">
+                  Continue to Next Step <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: ARRANGE WORDS -->
+          <div id="step-2" class="step-content">
+            <div class="arrange-card card-3d">
+              <div class="card-header"><i class="fa-solid fa-puzzle-piece"></i> Tap Words in Correct Order</div>
+              <div id="sentence-drop-zone" class="sentence-drop-zone"></div>
+              <div id="word-chips-container" class="word-chips-container"></div>
+              <div id="step2-feedback" class="feedback-msg"></div>
+              <div class="card-actions">
+                <button id="btn-reset-words" class="btn-3d btn-secondary"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                <button id="btn-check-sentence" class="btn-3d btn-success">Check Sentence <i class="fa-solid fa-check"></i></button>
+                <button id="btn-next-to-step3" class="btn-3d btn-primary hidden">Continue to Next Step <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: VOICE PRACTICE -->
+          <div id="step-3" class="step-content">
+            <div class="voice-card card-3d">
+              <div class="card-header"><i class="fa-solid fa-microphone"></i> Voice Pronunciation Challenge</div>
+              <div class="voice-target-box">
+                <p>Speak this sentence clearly:</p>
+                <h3 id="target-speaking-text" class="target-text">"He reads books daily."</h3>
+                <button id="btn-play-reference-voice" class="btn-3d btn-secondary btn-sm"><i class="fa-solid fa-volume-high"></i> Listen Voice</button>
+              </div>
+              <div class="mic-controls">
+                <button id="btn-start-mic" class="mic-button-3d"><i class="fa-solid fa-microphone"></i></button>
+                <p id="mic-status">Tap microphone and speak</p>
+              </div>
+              <div class="speech-result-box">
+                <p>You Said:</p>
+                <div id="speech-transcript" class="transcript-text">...</div>
+              </div>
+              <div id="step3-feedback" class="feedback-msg"></div>
+              <div class="card-actions">
+                <button id="btn-next-to-step4" class="btn-3d btn-primary" disabled>Continue to Step 4 <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: CORRECT SPELLING CHALLENGE (5 QUESTIONS) -->
+          <div id="step-4" class="step-content">
+            <div class="spelling-card card-3d">
+              <div class="card-header"><i class="fa-solid fa-spell-check"></i> Correct Spelling Challenge (5 Questions)</div>
+              <div class="quiz-status-bar">
+                <span id="spelling-question-counter">Question 1 of 5</span>
+              </div>
+              <div id="spelling-question-container" class="quiz-question-container"></div>
+              
+              <div class="quiz-actions-row">
+                <div id="step4-spelling-feedback" class="feedback-msg inline-feedback"></div>
+                <button id="btn-spelling-next" class="btn-3d btn-primary hidden">Next Word <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5: INTERACTIVE QUIZ WITH LIVE FEEDBACK -->
+          <div id="step-5" class="step-content">
+            <div class="quiz-card card-3d">
+              <div class="card-header"><i class="fa-solid fa-list-check"></i> Gamified Assessment Quiz</div>
+              <div class="quiz-status-bar">
+                <span id="quiz-question-counter">Question 1 of 4</span>
+              </div>
+              <div id="quiz-question-container" class="quiz-question-container"></div>
+              
+              <div class="quiz-actions-row">
+                <div id="step5-feedback" class="feedback-msg inline-feedback"></div>
+                <button id="btn-quiz-next" class="btn-3d btn-primary hidden">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD / RULES TAB -->
+    <section id="dashboard-tab" class="tab-content">
+      <div class="dashboard-wrapper">
+        <h2 class="section-title"><i class="fa-solid fa-book-open"></i> Master Grammar & Rules Hub</h2>
+        <p class="section-sub">Explore structured rules, verb tables, nouns, pronouns, and sentence framing logic.</p>
+        
+        <div id="grammar-rules-accordion" class="accordion-container margin-top-20"></div>
+      </div>
+    </section>
+
+    <!-- 3. DICTIONARY.COM TAB -->
+    <section id="dictionary-tab" class="tab-content">
+      <div class="dictionary-wrapper">
+        <h2 class="section-title"><i class="fa-solid fa-earth-americas"></i> Official Dictionary.com Lexicon</h2>
+        <div class="dictionary-redirect-card card-3d">
+          <p>Search any word, idiom, or pronunciation directly via Dictionary.com:</p>
+          <div class="search-input-group margin-top-12">
+            <input type="text" id="external-dict-input" placeholder="Type word (e.g. Above, Brilliant, Fluent)...">
+            <button id="btn-open-dictionary-com" class="btn-3d btn-gold"><i class="fa-solid fa-magnifying-glass"></i> Search on Dictionary.com</button>
+          </div>
+        </div>
+        
+        <div class="iframe-container card-3d margin-top-20">
+          <iframe id="dict-frame" src="https://www.dictionary.com/" title="Dictionary.com Browser"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROFILE TAB -->
+    <section id="profile-tab" class="tab-content">
+      <div class="profile-wrapper">
+        <div class="profile-card card-3d">
+          <div class="profile-header">
+            <div class="avatar-circle"><i class="fa-solid fa-user-ninja"></i></div>
+            <div class="user-meta">
+              <h2 id="display-user-name">Learner Account</h2>
+              <button id="btn-edit-profile" class="btn-3d btn-secondary btn-sm"><i class="fa-solid fa-pen"></i> Edit Profile Name</button>
+            </div>
+          </div>
+          <div class="stats-grid margin-top-20">
+            <div class="stat-box card-3d">
+              <i class="fa-solid fa-bolt stat-icon"></i>
+              <div class="stat-val" id="profile-xp">0</div>
+              <div class="stat-lbl">Total XP</div>
+            </div>
+            <div class="stat-box card-3d">
+              <i class="fa-solid fa-fire stat-icon"></i>
+              <div class="stat-val" id="profile-streak">0 Days</div>
+              <div class="stat-lbl">Streak</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- POP-UP RESULT & PARTY POPPER MODAL -->
+  <div id="quiz-result-modal" class="modal-overlay hidden">
+    <div class="modal-content card-3d result-popup-card">
+      <div id="popup-header-icon"></div>
+      <h2 id="popup-title">Quiz Completed!</h2>
+      
+      <div class="score-summary-box">
+        <div class="score-pill correct-pill"><i class="fa-solid fa-circle-check"></i> Correct: <span id="popup-correct-count">0</span></div>
+        <div class="score-pill wrong-pill"><i class="fa-solid fa-circle-xmark"></i> Wrong: <span id="popup-wrong-count">0</span></div>
+      </div>
+
+      <p id="popup-message-text" class="popup-msg-text"></p>
+
+      <!-- PROMPT FOR 5 MARKS CONCEPTUAL TEST (ENGLISH LANGUAGE) -->
+      <div id="conceptual-prompt-box" class="conceptual-prompt-box margin-top-16">
+        <p class="prompt-q"><strong>Would you like to take a 5-mark Conceptual Challenge Test based on today's lecture?</strong></p>
+        <div class="prompt-btns margin-top-12">
+          <button id="btn-accept-conceptual" class="btn-3d btn-success">YES, Start 5-Mark Test!</button>
+          <button id="btn-decline-conceptual" class="btn-3d btn-secondary">NO, Finish Today's Lesson</button>
+        </div>
+      </div>
+
+      <!-- RETRY BTN IF WRONG -->
+      <button id="btn-retry-quiz" class="btn-3d btn-gold hidden margin-top-16"><i class="fa-solid fa-rotate-left"></i> Try Quiz Again</button>
+    </div>
+  </div>
+
+  <!-- CONCEPTUAL TEST MODAL -->
+  <div id="conceptual-test-modal" class="modal-overlay hidden">
+    <div class="modal-content card-3d conceptual-modal-card">
+      <h2><i class="fa-solid fa-brain"></i> 5-Mark Conceptual Challenge</h2>
+      <p class="margin-bottom-12">Select the most logically and contextually accurate choice:</p>
+      
+      <div id="conceptual-q-container"></div>
+      
+      <div class="card-actions margin-top-16">
+        <button id="btn-submit-conceptual" class="btn-3d btn-gold">Submit Conceptual Test</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lessons-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
